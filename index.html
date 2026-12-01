@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark-gray">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ระบบติดตามและคำนวณราคาน้ำมันเรียลไทม์ | Thai Fuel Tracker Pro</title>
+  <meta name="description" content="เว็บแอปเช็กราคาน้ำมันเรียลไทม์ทุกปั๊ม ทุกชนิดน้ำมันในประเทศไทย พร้อมระบบคำนวณอัตโนมัติและสะสมจำนวนลิตรและยอดเงินค่าน้ำมัน">
+  <meta name="theme-color" content="#121316">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='8' y='56' width='48' height='5' rx='2.5' fill='%23334155'/><rect x='14' y='14' width='36' height='40' rx='6' fill='%230f172a' stroke='%230ea5e9' stroke-width='2'/><path d='M12 16C12 12 15 9 19 9H45C49 9 52 12 52 16V17H12V16Z' fill='%230284c7'/><rect x='20' y='20' width='24' height='13' rx='3' fill='%23000'/><rect x='23' y='23' width='18' height='2.5' rx='1' fill='%2334d399'/><rect x='23' y='27' width='13' height='2.5' rx='1' fill='%2338bdf8'/><path d='M32 39C32 39 34.5 42 34.5 43.5C34.5 44.88 33.38 46 32 46C30.62 46 29.5 44.88 29.5 43.5C29.5 42 32 39 32 39Z' fill='%23f59e0b'/><path d='M50 25C53.5 25 56.5 28 56.5 32V45C56.5 48.5 53.5 51 50.5 51C47.5 51 46 48.5 46 46V44' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round'/><path d='M50 25V20L53 17H55.5L52.5 21V25H50Z' fill='%23f59e0b'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Animated Ambient Graphic Background Layer (กราฟิกลูกเล่นแบ็กกราวนด์) -->
+  <div class="ambient-bg-canvas" aria-hidden="true">
+    <div class="bg-tech-grid"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-particles">
+      <span class="bg-particle p1"></span>
+      <span class="bg-particle p2"></span>
+      <span class="bg-particle p3"></span>
+      <span class="bg-particle p4"></span>
+      <span class="bg-particle p5"></span>
+      <span class="bg-particle p6"></span>
+      <span class="bg-particle p7"></span>
+      <span class="bg-particle p8"></span>
+    </div>
+    <svg class="bg-wave-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0284c7" stop-opacity="0.28"/>
+          <stop offset="50%" stop-color="#10b981" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#6366f1" stop-opacity="0.28"/>
+        </linearGradient>
+        <linearGradient id="bgWaveGrad2" x1="100%" y1="0%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+          <stop offset="50%" stop-color="#34d399" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.16"/>
+        </linearGradient>
+      </defs>
+      <path class="bg-wave-path wave-1" fill="url(#bgWaveGrad1)" d="M0,224L60,213.3C120,203,240,181,360,186.7C480,192,600,224,720,229.3C840,235,960,213,1080,197.3C1200,181,1320,171,1380,165.3L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+      <path class="bg-wave-path wave-2" fill="url(#bgWaveGrad2)" d="M0,272L80,256C160,240,320,208,480,213.3C640,219,800,261,960,266.7C1120,272,1280,240,1360,224L1440,208L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+    </svg>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="site-header">
+    <div class="app-container">
+      <div class="header-inner">
+        <div class="brand-wrapper">
+          <div class="brand-icon" title="Thai Fuel Tracker Pro - ระบบติดตามราคาน้ำมัน">
+            <svg class="gas-station-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Gas Pump Station Base -->
+              <rect x="8" y="56" width="48" height="5" rx="2.5" fill="#334155"/>
+              <rect x="12" y="54" width="40" height="2" fill="#64748b"/>
+              <!-- Main Pump Body -->
+              <rect x="14" y="14" width="36" height="40" rx="6" fill="url(#pumpBodyGrad)"/>
+              <rect x="14" y="14" width="36" height="40" rx="6" stroke="#0ea5e9" stroke-width="1.8"/>
+              <!-- Canopy Station Top -->
+              <path d="M12 16C12 12.134 15.134 9 19 9H45C48.866 9 52 12.134 52 16V17H12V16Z" fill="#0284c7"/>
+              <rect x="18" y="11" width="28" height="2.5" rx="1.25" fill="#38bdf8"/>
+              <!-- Digital LCD Meter Screen -->
+              <rect x="20" y="20" width="24" height="13" rx="3" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+              <rect x="23" y="23" width="18" height="2.5" rx="1" fill="#34d399"/>
+              <rect x="23" y="27" width="13" height="2.5" rx="1" fill="#38bdf8"/>
+              <!-- Station Fuel Drop Emblem -->
+              <circle cx="32" cy="43" r="6" fill="#090d16"/>
+              <path d="M32 39C32 39 34.5 42 34.5 43.5C34.5 44.88 33.38 46 32 46C30.62 46 29.5 44.88 29.5 43.5C29.5 42 32 39 32 39Z" fill="#f59e0b"/>
+              <!-- Fuel Hose and Nozzle -->
+              <path d="M50 25C53.5 25 56.5 28 56.5 32V45C56.5 48.5 53.5 51 50.5 51C47.5 51 46 48.5 46 46V44" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M50 25V20L53 17H55.5L52.5 21V25H50Z" fill="#f59e0b"/>
+              <path d="M53 17L55.5 14.5H58" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="pumpBodyGrad" x1="14" y1="14" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1e293b"/>
+                  <stop offset="1" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-info">
+            <h1>THAI FUEL <span class="pro-badge">PRO</span></h1>
+            <p>ระบบติดตามราคาน้ำมัน & บันทึกการเติมแบบมืออาชีพ</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="live-pill" id="liveSyncStatus">
+            <span class="live-indicator"></span>
+            <span id="liveStatusText">กำลังเชื่อมต่อราคา...</span>
+          </div>
+          <button class="theme-toggle-btn" id="btnToggleTheme" title="สลับโหมด ดำ-เทา / ขาว-เทา">
+            <span id="themeToggleIcon">☀️</span>
+            <span id="themeToggleText" class="btn-text">ขาว-เทา</span>
+          </button>
+          <button class="refresh-btn" id="btnRefreshPrices" title="อัปเดตราคาใหม่ล่าสุด">
+            <span class="refresh-icon">🔄</span>
+            <span class="btn-text">รีเฟรช</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Modern Floating Side Dock Menu (แถบเมนูแนว Dock ด้านข้าง สำหรับทุกหน้าจอ) -->
+  <nav class="app-dock-nav" id="appDockNav" aria-label="Side Dock Navigation">
+    <div class="dock-container">
+      <button class="dock-item active" data-tab="tab-prices" title="ราคาน้ำมันเรียลไทม์">
+        <div class="dock-icon-wrapper">
+          <span class="dock-icon">⛽</span>
+        </div>
+        <span class="dock-label">ราคาน้ำมัน</span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button class="dock-item" data-tab="tab-calc" title="เครื่องคำนวณอัจฉริยะ">
+        <div class="dock-icon-wrapper">
+          <span class="dock-icon">🧮</span>
+        </div>
+        <span class="dock-label">คำนวณ</span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button class="dock-item" data-tab="tab-monthly" title="สรุปแยกรายเดือน">
+        <div class="dock-icon-wrapper">
+          <span class="dock-icon">📅</span>
+        </div>
+        <span class="dock-label">รายเดือน</span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button class="dock-item" data-tab="tab-logs" title="ยอดสะสม & ประวัติการเติม">
+        <div class="dock-icon-wrapper">
+          <span class="dock-icon">📋</span>
+        </div>
+        <span class="dock-label">ประวัติ</span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <div class="dock-divider"></div>
+
+      <button class="dock-item dock-item-action" id="dockBtnOpenSheets" title="ตั้งค่าเชื่อมต่อ Google Sheets">
+        <div class="dock-icon-wrapper">
+          <span class="dock-icon">⚙️</span>
+        </div>
+        <span class="dock-label">ตั้งค่าชีท</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- Grand Hero KPI Section: Distinct Liters and Money Accumulator -->
+    <section class="hero-kpi-section">
+      <div class="kpi-grid">
+        <!-- KPI 1: Total Money Spent (แยกชัดเจน) -->
+        <div class="kpi-card card-money">
+          <div class="kpi-header">
+            <span class="kpi-title">
+              <span>💳</span> ยอดเงินค่าน้ำมันสะสม
+            </span>
+            <span class="kpi-badge">ยอดเงินรวม</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiTotalSpent">0.00</span>
+            <span class="kpi-unit">บาท</span>
+          </div>
+          <div class="kpi-subtext" id="kpiSpentSubtext">
+            <span>ยอดเงินค่าน้ำมันรวมทุกการเติม</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Total Liters Used (แยกชัดเจน) -->
+        <div class="kpi-card card-liters">
+          <div class="kpi-header">
+            <span class="kpi-title">
+              <span>🛢️</span> ปริมาณน้ำมันสะสม
+            </span>
+            <span class="kpi-badge">ลิตรสะสม</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiTotalLiters">0.000</span>
+            <span class="kpi-unit">ลิตร</span>
+          </div>
+          <div class="kpi-subtext" id="kpiLitersSubtext">
+            <span>ปริมาณเชื้อเพลิงสะสมทั้งหมด</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: Accumulated Fuel Volume by Fuel Type (ปริมาณน้ำมันสะสมเติมจำแนกแต่ละชนิด) -->
+        <div class="kpi-card card-fuel-types">
+          <div class="kpi-header">
+            <span class="kpi-title">
+              <span>🛢️</span> ปริมาณน้ำมันสะสมเติมจำแนกแต่ละชนิด
+            </span>
+            <span class="kpi-badge" id="kpiFuelTypesCountBadge">0 ชนิด</span>
+          </div>
+          <div class="kpi-fuel-breakdown-compact" id="kpiFuelBreakdownCompact">
+            <div class="kpi-value-row" style="margin-bottom: 2px;">
+              <span class="kpi-value" id="kpiAvgPrice" style="color: var(--text-muted); font-size: 1.45rem;">0.000</span>
+              <span class="kpi-unit">ลิตร</span>
+            </div>
+          </div>
+          <div class="kpi-subtext" id="kpiFuelBreakdownSubtext">
+            <span id="kpiAvgSubtext">ยังไม่มีประวัติการเติม</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 1: REAL-TIME FUEL PRICES
+         ===================================================================== -->
+    <section class="view-section active" id="tab-prices">
+      <div class="section-intro">
+        <div>
+          <h2><span>⛽</span> ราคาน้ำมันเรียลไทม์วันนี้ในประเทศไทย</h2>
+          <p>อ้างอิงตรงตาม สนพ. (สำนักงานนโยบายและแผนพลังงาน กระทรวงพลังงาน) และผู้ค้าน้ำมันหลักในไทย แม่นยำ 100% เรียลไทม์</p>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-muted); text-align: right;" id="priceLastUpdatedBanner">
+          อัปเดต: กำลังตรวจสอบ...
+        </div>
+      </div>
+
+      <!-- Price Trend Indicator Legend Bar (สัญลักษณ์ระบุทิศทางราคาชัดเจนแม่นยำ) -->
+      <div class="price-trend-legend-bar">
+        <span class="legend-label">📊 สัญลักษณ์ทิศทางราคา:</span>
+        <span class="legend-item up"><span class="trend-icon">▲</span> สีแดง = ราคาปรับขึ้น (+)</span>
+        <span class="legend-item down"><span class="trend-icon">▼</span> สีเขียว = ราคาปรับลดลง (-)</span>
+        <span class="legend-item steady"><span class="trend-icon">—</span> สีเทา = ราคาคงที่ (0.00)</span>
+      </div>
+
+      <!-- Station Selector Pills -->
+      <div class="station-pills-scroll" id="stationPillsContainer">
+        <button class="station-pill-btn active" data-station="all">
+          <span class="station-logo-icon">
+            <svg class="brand-logo-svg all-logo" width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+              <rect x="7" y="16" width="4.5" height="13" rx="1.5" fill="#0066b2"/>
+              <rect x="13.5" y="10" width="4.5" height="19" rx="1.5" fill="#00883e"/>
+              <rect x="20" y="14" width="4.5" height="15" rx="1.5" fill="#ffcc00"/>
+              <rect x="26.5" y="8" width="4.5" height="21" rx="1.5" fill="#00843d"/>
+              <path d="M6 11L14 6L21 10L30 5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>เปรียบเทียบทุกปั๊ม</span>
+        </button>
+        <button class="station-pill-btn" data-station="ptt">
+          <span class="station-logo-icon">
+            <svg class="brand-logo-svg ptt-logo" width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#0066b2"/>
+              <path d="M18 5C13 12.5 9 18 9 23.5C9 28.5 13 32 18 32C23 32 27 28.5 27 23.5C27 18 23 12.5 18 5Z" fill="#004c8c"/>
+              <path d="M18 8C14.5 14 11.5 19 11.5 23C11.5 26.8 14.2 29.5 18 29.5C21.8 29.5 24.5 26.8 24.5 23C24.5 19 21.5 14 18 8Z" fill="#e11d48"/>
+              <path d="M18 13C16.2 17 15 19.8 15 22.5C15 24.8 16.2 26.5 18 26.5C19.8 26.5 21 24.8 21 22.5C21 19.8 19.8 17 18 13Z" fill="#fbbf24"/>
+              <path d="M16 19C16.5 18 17.5 17 18 16C18.5 18 19 20 19 21.5C19 22.8 18.2 23.5 17.5 23.5C16.8 23.5 16 22.8 16 21.5V19Z" fill="#ffffff"/>
+              <rect x="22" y="6" width="11" height="9" rx="2" fill="#003d73"/>
+              <text x="27.5" y="13.2" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="900" font-size="5.8" fill="#ffffff" text-anchor="middle">PTT</text>
+            </svg>
+          </span>
+          <span>PTT Station</span>
+        </button>
+        <button class="station-pill-btn" data-station="bcp">
+          <span class="station-logo-icon">
+            <svg class="brand-logo-svg bcp-logo" width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#00883e"/>
+              <path d="M18 6C12.5 11.5 8 17.5 8 23.5C8 28.5 12 31.5 17 31.5C19.5 31.5 21.5 30.5 23 29C22 26 22 21.5 24.5 17C21 17 19.5 18.5 18.5 20.5C17.5 17 17.5 11.5 18 6Z" fill="#84cc16"/>
+              <path d="M18 6C20.5 10.5 24.5 15 28.5 17.5C26.5 21.5 26 26 27 30C24 31.5 20.5 31.5 18 30.5C19 25 19 19.5 18 14V6Z" fill="#ffffff"/>
+              <circle cx="18.5" cy="23.5" r="3.5" fill="#006830"/>
+              <rect x="4" y="6" width="11" height="9" rx="2" fill="#005826"/>
+              <text x="9.5" y="13.2" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="900" font-size="5.8" fill="#ffffff" text-anchor="middle">BCP</text>
+            </svg>
+          </span>
+          <span>บางจาก (BCP)</span>
+        </button>
+        <button class="station-pill-btn" data-station="shell">
+          <span class="station-logo-icon">
+            <svg class="brand-logo-svg shell-logo" width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#da291c"/>
+              <path d="M18 6C12 6 7.5 10.5 6.5 16C6.5 20.5 10 25 13.5 27.5L14.5 31H21.5L22.5 27.5C26 25 29.5 20.5 29.5 16C28.5 10.5 24 6 18 6Z" fill="#ffcc00"/>
+              <path d="M18 8L18 29M13.5 10.5L15.5 28.5M22.5 10.5L20.5 28.5M10 14L14.5 27M26 14L21.5 27M7.5 18.5L13.5 26M28.5 18.5L22.5 26" stroke="#da291c" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>เชลล์ (Shell)</span>
+        </button>
+        <button class="station-pill-btn" data-station="pt">
+          <span class="station-logo-icon">
+            <svg class="brand-logo-svg pt-logo" width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#00843d"/>
+              <circle cx="18" cy="18" r="14" fill="#006c31"/>
+              <path d="M7 18C7 11.9 11.9 7 18 7C21 7 23.5 8.2 25.5 10L22.5 13C21.2 11.8 19.8 11.2 18 11.2C14.2 11.2 11.2 14.2 11.2 18C11.2 21.8 14.2 24.8 18 24.8C20.8 24.8 23 23.2 24.2 21L27.2 23.2C25.2 26.2 21.8 28 18 28C11.9 28 7 23.1 7 18Z" fill="#e11d48"/>
+              <text x="18" y="23" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="900" font-size="12.5" fill="#ffffff" text-anchor="middle" letter-spacing="-0.5">PT</text>
+            </svg>
+          </span>
+          <span>พีที (PT)</span>
+        </button>
+        <button class="station-pill-btn" data-station="caltex">
+          <span class="station-logo-icon">
+            <svg class="brand-logo-svg caltex-logo" width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#00838f"/>
+              <circle cx="18" cy="18" r="14" fill="#005b64"/>
+              <path d="M18 7.5L21.2 14.2L28.5 15.2L23.2 20.3L24.5 27.5L18 24L11.5 27.5L12.8 20.3L7.5 15.2L14.8 14.2L18 7.5Z" fill="#ffffff"/>
+              <path d="M18 11.5L20.2 15.8L25 16.5L21.5 20L22.3 24.8L18 22.5L13.7 24.8L14.5 20L11 16.5L15.8 15.8L18 11.5Z" fill="#dc2626"/>
+              <circle cx="18" cy="18" r="2.8" fill="#ffffff"/>
+            </svg>
+          </span>
+          <span>คาลเท็กซ์ (Caltex)</span>
+        </button>
+        <button class="station-pill-btn" data-station="susco">
+          <span class="station-logo-icon">
+            <svg class="brand-logo-svg susco-logo" width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#f59e0b"/>
+              <circle cx="18" cy="18" r="14" fill="#1e293b"/>
+              <path d="M18 6.5C14 12 10 17 10 21.8C10 26.5 13.5 30 18 30C22.5 30 26 26.5 26 21.8C26 17 22 12 18 6.5Z" fill="#f59e0b"/>
+              <path d="M18 11C15.5 15 13 18.5 13 22C13 24.8 15.2 27 18 27C20.8 27 23 24.8 23 22C23 18.5 20.5 15 18 11Z" fill="#fbbf24"/>
+              <text x="18" y="24" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="900" font-size="7.5" fill="#0f172a" text-anchor="middle" letter-spacing="0.2">SUSCO</text>
+            </svg>
+          </span>
+          <span>ซัสโก้ (Susco)</span>
+        </button>
+      </div>
+
+      <!-- Fuel Category Filters -->
+      <div class="filter-bar">
+        <div class="category-tags" id="fuelCategoryFilterTags">
+          <button class="tag-btn active" data-cat="all">ทั้งหมดทุกชนิดน้ำมัน</button>
+          <button class="tag-btn" data-cat="gasohol">แก๊สโซฮอล์ (95, 91, E20, E85)</button>
+          <button class="tag-btn" data-cat="diesel">ดีเซล (B7, B20, ซุปเปอร์ดีเซล)</button>
+          <button class="tag-btn" data-cat="premium">เกรดพรีเมียม / ซุปเปอร์</button>
+          <button class="tag-btn" data-cat="benzine">เบนซิน 95</button>
+          <button class="tag-btn" data-cat="gas">ก๊าซ NGV / LPG</button>
+        </div>
+      </div>
+
+      <!-- Station Single View (Cards Grid) -->
+      <div id="stationCardView" style="display: none;">
+        <div class="fuel-cards-grid" id="fuelCardsGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- All Stations Comparison Matrix Table -->
+      <div id="stationMatrixView">
+        <div class="matrix-header-bar">
+          <div class="matrix-header-info">
+            <div class="matrix-header-badge">
+              <span class="badge-pulse-dot"></span>
+              <span>เปรียบเทียบสด 6 แบรนด์มาตรฐาน</span>
+            </div>
+            <h3 class="matrix-header-title">ตารางเปรียบเทียบราคาน้ำมันทุกปั๊มมาตรฐาน (บาท/ลิตร)</h3>
+            <p class="matrix-header-desc">เปรียบเทียบราคาน้ำมันครบทุกแบรนด์ชั้นนำ พร้อมสัญลักษณ์ไฮไลท์ราคาที่ถูกที่สุดและแนวโน้มการเปลี่ยนแปลง</p>
+          </div>
+          <div class="matrix-legend-tags">
+            <span class="matrix-legend-tag best"><span class="crown-icon">👑</span> ถูกที่สุด</span>
+            <span class="matrix-legend-tag up"><span class="trend-icon">▲</span> ราคาขึ้น</span>
+            <span class="matrix-legend-tag down"><span class="trend-icon">▼</span> ราคาลง</span>
+            <span class="matrix-legend-tag steady"><span class="trend-icon">—</span> คงที่</span>
+          </div>
+        </div>
+
+        <div class="matrix-container">
+          <table class="matrix-table" id="comparisonMatrixTable">
+            <thead id="matrixTableHead">
+              <!-- Dynamically populated by renderMatrix() -->
+            </thead>
+            <tbody id="matrixTableBody">
+              <!-- Dynamically populated by renderMatrix() -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: SMART REAL-TIME CALCULATOR
+         ===================================================================== -->
+    <section class="view-section" id="tab-calc">
+      <div class="section-intro">
+        <div>
+          <h2><span>🧮</span> ระบบคำนวณค่าน้ำมันและจำนวนลิตรอัตโนมัติ</h2>
+          <p>คำนวณแม่นยำแบบเรียลไทม์ พร้อมบันทึกลงระบบประวัติเพื่อสะสมลิตรและเงินที่จ่ายไปได้ทันที</p>
+        </div>
+      </div>
+
+      <div class="calc-wrapper">
+        <!-- Main Calculator Card -->
+        <div class="calc-main-card">
+          <!-- Mode Switcher -->
+          <div class="calc-mode-switcher">
+            <button class="mode-btn active" id="btnModeMoneyToLiters">
+              <span>💰</span> ใส่จำนวนเงิน ➔ คิดจำนวนลิตร
+            </button>
+            <button class="mode-btn" id="btnModeLitersToMoney">
+              <span>🛢️</span> ใส่จำนวนลิตร ➔ คิดจำนวนเงิน
+            </button>
+          </div>
+
+          <!-- Selectors: Station & Fuel Type -->
+          <div class="calc-selectors-row">
+            <div class="form-group">
+              <label for="calcStationSelect">เลือกปั๊มน้ำมัน</label>
+              <select id="calcStationSelect" class="form-control">
+                <option value="ptt">PTT Station (ปตท.)</option>
+                <option value="bcp">บางจาก (BCP)</option>
+                <option value="shell">เชลล์ (Shell)</option>
+                <option value="pt">พีที (PT Station)</option>
+                <option value="caltex">คาลเท็กซ์ (Caltex)</option>
+                <option value="susco">ซัสโก้ (Susco)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="calcFuelTypeSelect">เลือกชนิดน้ำมัน</label>
+              <select id="calcFuelTypeSelect" class="form-control">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Price Banner -->
+          <div class="active-price-banner">
+            <div>
+              <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">ราคาน้ำมันแบบเรียลไทม์ขณะนี้</span>
+              <div class="banner-fuel-title" id="bannerFuelTitle">แก๊สโซฮอล์ 95 (PTT)</div>
+            </div>
+            <div class="banner-price-val">
+              <span id="bannerPriceValue">38.14</span>
+              <span style="font-size: 0.85rem; color: var(--text-secondary); font-family: var(--font-sans);">บาท/ลิตร</span>
+            </div>
+          </div>
+
+          <!-- Mode 1: Money to Liters Input -->
+          <div id="inputGroupMoneyToLiters">
+            <div class="form-group">
+              <label for="inputMoneyAmount">ระบุจำนวนเงินที่ต้องการเติม (บาท)</label>
+              <div class="calc-input-box">
+                <input type="number" id="inputMoneyAmount" class="huge-input" placeholder="0" value="1000" min="1" step="any">
+                <span class="input-suffix">บาท</span>
+              </div>
+            </div>
+
+            <!-- Quick Presets -->
+            <div class="presets-grid">
+              <button class="preset-chip" data-amount="300">+300 ฿</button>
+              <button class="preset-chip" data-amount="500">+500 ฿</button>
+              <button class="preset-chip" data-amount="800">+800 ฿</button>
+              <button class="preset-chip" data-amount="1000">+1,000 ฿</button>
+              <button class="preset-chip" data-amount="1200">+1,200 ฿</button>
+              <button class="preset-chip" data-amount="1500">+1,500 ฿</button>
+              <button class="preset-chip" data-amount="2000">+2,000 ฿</button>
+            </div>
+          </div>
+
+          <!-- Mode 2: Liters to Money Input (Hidden by default) -->
+          <div id="inputGroupLitersToMoney" style="display: none;">
+            <div class="form-group">
+              <label for="inputLitersAmount">ระบุจำนวนลิตรที่ต้องการเติม (ลิตร)</label>
+              <div class="calc-input-box">
+                <input type="number" id="inputLitersAmount" class="huge-input" placeholder="0" value="25" min="0.1" step="any">
+                <span class="input-suffix">ลิตร</span>
+              </div>
+            </div>
+
+            <div class="presets-grid">
+              <button class="preset-chip" data-liters="10">+10 ลิตร</button>
+              <button class="preset-chip" data-liters="20">+20 ลิตร</button>
+              <button class="preset-chip" data-liters="30">+30 ลิตร</button>
+              <button class="preset-chip" data-liters="40">+40 ลิตร</button>
+              <button class="preset-chip" data-liters="50">+50 ลิตร</button>
+            </div>
+          </div>
+
+          <!-- Calculation Result Hero Display -->
+          <div class="calc-result-hero">
+            <div class="result-hero-label" id="resultHeroLabel">จำนวนลิตรน้ำมันที่จะได้รับโดยอัตโนมัติ</div>
+            <div class="result-hero-number-row">
+              <span class="result-hero-number" id="resultHeroMainNumber">26.219</span>
+              <span class="result-hero-unit" id="resultHeroUnit">ลิตร (L)</span>
+            </div>
+            <div class="result-formula-text" id="resultFormulaText">
+              สูตรคิด: 1,000.00 บาท ÷ 38.14 บาท/ลิตร = 26.219 ลิตร
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Save Details to Google Sheets -->
+        <div class="calc-save-card">
+          <div class="save-card-title">
+            <span>📊</span> บันทึกตรงสู่ Google Sheets
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">
+            ระบบจัดเก็บข้อมูลบน <strong>Google Sheets เท่านั้น</strong> โดยตรง ไม่เก็บข้อมูลในคอมพิวเตอร์หรือเบราว์เซอร์
+          </p>
+
+          <div class="sheets-badge-pill-notice" id="calcSheetsNotice" style="margin-bottom: 14px; cursor: pointer;" title="คลิกเพื่อตั้งค่าหรือดูสถานะ Google Sheets">
+            <span class="sheets-status-dot" id="calcSheetsDot"></span>
+            <span id="calcSheetsStatusText">กำลังตรวจสอบการเชื่อมต่อ Google Sheets...</span>
+          </div>
+
+          <form id="formSaveToLog">
+            <div class="form-group" style="margin-bottom: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 4px;">
+                <label for="saveDateTime" style="margin-bottom: 0;">วันที่และเวลาที่เติม</label>
+                <span id="dateStatusBadge" class="date-status-badge current">🟢 รายการปัจจุบัน (วันนี้)</span>
+              </div>
+              <input type="datetime-local" id="saveDateTime" class="form-control" required>
+
+              <!-- Quick Date Preset Shortcuts (ย้อนหลังได้สูงสุด 1 ปีเต็ม) -->
+              <div class="quick-date-chips">
+                <button type="button" class="date-chip active" data-days="0">วันนี้</button>
+                <button type="button" class="date-chip" data-days="1">เมื่อวาน</button>
+                <button type="button" class="date-chip" data-days="7">1 สัปดาห์</button>
+                <button type="button" class="date-chip" data-days="30">1 เดือน</button>
+                <button type="button" class="date-chip" data-days="90">3 เดือน</button>
+                <button type="button" class="date-chip" data-days="180">6 เดือน</button>
+                <button type="button" class="date-chip" data-days="365">1 ปีก่อน</button>
+              </div>
+              <small style="display: block; margin-top: 5px; font-size: 0.72rem; color: var(--text-muted);">
+                🔗 รองรับเชื่อมโยงราคาน้ำมันไทยทุกชนิดย้อนหลังสูงสุด 1 ปี (365 วัน)
+              </small>
+            </div>
+
+            <!-- Historical Fuel Price Linking Box (เชื่อมโยงราคาน้ำมันย้อนหลังอัตโนมัติเมื่อเลือกวันที่ในอดีต) -->
+            <div class="historical-price-box" id="historicalPriceBox" style="display: none;">
+              <div class="historical-price-header">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span class="historical-tag">🕒 รายการย้อนหลัง</span>
+                  <span class="historical-link-status" id="historicalLinkStatus">🔗 เชื่อมโยงราคาน้ำมันย้อนหลังสำเร็จ</span>
+                </div>
+                <span class="historical-period-badge" id="historicalPeriodBadge">ช่วง 10 พ.ย. - 23 พ.ย. 69</span>
+              </div>
+              <div class="historical-price-body">
+                <div class="historical-price-comparison">
+                  <div>
+                    <div style="font-size: 0.74rem; color: var(--text-secondary); text-transform: uppercase;">ราคาน้ำมัน ณ วันที่เลือก:</div>
+                    <div class="historical-price-main">
+                      <span class="historical-price-num" id="historicalPriceNum">37.64</span>
+                      <span class="historical-price-unit">฿/ลิตร</span>
+                    </div>
+                  </div>
+                  <div class="historical-price-diff-wrap">
+                    <span class="historical-diff-tag" id="historicalPriceDiff">▼ ถูกกว่าปัจจุบัน 0.50 ฿</span>
+                    <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 2px;">(ราคาปัจจุบัน: <span id="currentRefPrice">38.14</span> ฿)</span>
+                  </div>
+                </div>
+
+                <!-- Price selection action buttons -->
+                <div class="historical-actions-row">
+                  <button type="button" class="btn-hist-action active" id="btnUseHistoricalPrice" title="ใช้ราคาน้ำมันย้อนหลังตามวันที่เติมจริง">
+                    <span>🔗</span> ใช้ราคาย้อนหลัง (<span id="btnHistPriceVal">37.64</span> ฿)
+                  </button>
+                  <button type="button" class="btn-hist-action" id="btnUseCurrentPrice" title="ใช้ราคาน้ำมันแบบเรียลไทม์ปัจจุบัน">
+                    <span>⚡</span> ใช้ราคาปัจจุบัน (<span id="btnCurrPriceVal">38.14</span> ฿)
+                  </button>
+                  <button type="button" class="btn-hist-action" id="btnCustomPriceToggle" title="ระบุราคาต่อลิตรตามใบเสร็จจริง">
+                    <span>✏️</span> ปรับราคาเอง
+                  </button>
+                </div>
+
+                <!-- Custom Price Input (Hidden by default) -->
+                <div id="customPriceInputRow" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-medium);">
+                  <label for="customUnitPriceInput" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">
+                    ระบุราคาต่อน้ำมันตามใบเสร็จจริง (บาท/ลิตร):
+                  </label>
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <input type="number" id="customUnitPriceInput" class="form-control" step="0.01" min="1" max="100" placeholder="เช่น 37.64" style="max-width: 140px; font-weight: 700; font-family: var(--font-mono);">
+                    <span style="font-size: 0.85rem; color: var(--text-secondary);">บาท/ลิตร</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="saveVehicle">ชื่อรถ / ทะเบียนรถ (ระบุเพื่อแยกคัน)</label>
+              <input type="text" id="saveVehicle" class="form-control" placeholder="เช่น กข-9999 กทม. หรือ รถเก๋ง">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="saveOdometer">เลขไมล์รถปัจจุบัน (กม.) [ถ้ามี]</label>
+              <input type="number" id="saveOdometer" class="form-control" placeholder="เช่น 45200">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="saveNotes">หมายเหตุเพิ่มเติม</label>
+              <input type="text" id="saveNotes" class="form-control" placeholder="เช่น เติมเดินทางไปทำงาน, ลมยาง 32">
+            </div>
+
+            <div style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="saveIsFullTank" checked style="width: 16px; height: 16px; accent-color: var(--accent-cyan);">
+              <label for="saveIsFullTank" style="font-size: 0.85rem; color: var(--text-primary); cursor: pointer; margin-bottom: 0;">
+                เป็นการเติมแบบเต็มถัง (Full Tank)
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary-save" id="btnSubmitSaveLog">
+              <span>📊</span> บันทึกตรงสู่ Google Sheets
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW: MONTHLY ACCUMULATOR (สรุปแยกการใช้น้ำมันและยอดเงินรายเดือน)
+         ===================================================================== -->
+    <section class="view-section" id="tab-monthly">
+      <div class="section-intro">
+        <div>
+          <h2><span>📅</span> บันทึกและสรุปแยกการใช้น้ำมันและยอดเงินรายเดือน</h2>
+          <p>แสดงยอดเงินรวมค่าน้ำมัน (บาท) และปริมาณการใช้น้ำมัน (ลิตร) แยกชัดเจนในแต่ละเดือน พร้อมเปรียบเทียบการเปลี่ยนแปลง</p>
+        </div>
+      </div>
+
+      <!-- Month Selector Bar -->
+      <div class="monthly-selector-box">
+        <label class="monthly-selector-label">เลือกเดือนที่ต้องการดูข้อมูล:</label>
+        <div class="month-chips-scroll" id="monthChipsContainer">
+          <!-- Dynamically populated month chips -->
+        </div>
+      </div>
+
+      <!-- Monthly Grand KPI Highlights (แยกเงินและลิตรในเดือนที่เลือกอย่างชัดเจน) -->
+      <div class="kpi-grid monthly-kpi-grid" style="margin-bottom: 20px;">
+        <!-- Monthly Money -->
+        <div class="kpi-card card-money">
+          <div class="kpi-header">
+            <span class="kpi-title">
+              <span>💳</span> ยอดเงินค่าน้ำมันประจำเดือน
+            </span>
+            <span class="kpi-badge" id="selectedMonthBadgeMoney">เดือนนี้</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="monthlyTotalSpent">0.00</span>
+            <span class="kpi-unit">บาท</span>
+          </div>
+          <div class="kpi-subtext" id="monthlySpentDiff">
+            <span>เทียบเดือนก่อนหน้า: -</span>
+          </div>
+        </div>
+
+        <!-- Monthly Liters -->
+        <div class="kpi-card card-liters">
+          <div class="kpi-header">
+            <span class="kpi-title">
+              <span>🛢️</span> ปริมาณน้ำมันที่ใช้ประจำเดือน
+            </span>
+            <span class="kpi-badge" id="selectedMonthBadgeLiters">เดือนนี้</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="monthlyTotalLiters">0.000</span>
+            <span class="kpi-unit">ลิตร</span>
+          </div>
+          <div class="kpi-subtext" id="monthlyLitersDiff">
+            <span>เทียบเดือนก่อนหน้า: -</span>
+          </div>
+        </div>
+
+        <!-- Monthly Fuel Volume Breakdown by Fuel Type (ปริมาณน้ำมันเติมจำแนกชนิดในเดือนนี้) -->
+        <div class="kpi-card card-fuel-types">
+          <div class="kpi-header">
+            <span class="kpi-title">
+              <span>🛢️</span> ปริมาณน้ำมันเติมจำแนกชนิด
+            </span>
+            <span class="kpi-badge" id="monthlyFuelTypesCountBadge">เดือนนี้</span>
+          </div>
+          <div class="kpi-fuel-breakdown-compact" id="monthlyFuelBreakdownCompact">
+            <div class="kpi-value-row" style="margin-bottom: 2px;">
+              <span class="kpi-value" id="monthlyAvgPrice" style="color: var(--text-muted); font-size: 1.45rem;">0.000</span>
+              <span class="kpi-unit">ลิตร</span>
+            </div>
+          </div>
+          <div class="kpi-subtext" id="monthlyFuelBreakdownSubtext">
+            <span id="monthlyAvgSubtext">ยังไม่มีประวัติการเติมในเดือนนี้</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Fuel Breakdown (สัดส่วนน้ำมันที่เติมในเดือนนี้) -->
+      <div class="breakdown-grid breakdown-grid-single" style="margin-top: 0; margin-bottom: 24px;">
+        <div class="breakdown-card">
+          <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 12px;">
+            <span>🛢️</span> สัดส่วนชนิดน้ำมันที่เติมในเดือนที่เลือก
+          </h3>
+          <div class="progress-list" id="monthlyFuelBreakdownList">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- All-Months Comparison Table (สรุปเปรียบเทียบทุกเดือนย้อนหลัง) -->
+      <div class="logs-card" style="margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+            <span>📊</span> ตารางสรุปแยกยอดเงินและปริมาณลิตรทุกเดือน
+          </h3>
+        </div>
+
+        <div class="data-table-responsive">
+          <table class="logs-table" id="allMonthsTable">
+            <thead>
+              <tr>
+                <th>ประจำเดือน</th>
+                <th>ยอดเงินรวม (บาท)</th>
+                <th>ปริมาณรวม (ลิตร)</th>
+                <th>จำนวนรายการ</th>
+                <th>เปรียบเทียบเดือนก่อน</th>
+              </tr>
+            </thead>
+            <tbody id="allMonthsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Monthly Cards -->
+        <div class="mobile-logs-list" id="mobileMonthlyCardsList">
+          <!-- Dynamically populated for mobile -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: ACCUMULATION & FUEL LOGS (จำแนกประวัติการเติมออกเป็นในแต่ละเดือน)
+         ===================================================================== -->
+    <section class="view-section" id="tab-logs">
+      <div class="section-intro">
+        <div>
+          <h2><span>📋</span> ประวัติการเติมน้ำมัน & ระบบสะสมสถิติรายเดือน</h2>
+          <p>แสดงประวัติการเติมจำแนกออกเป็นแต่ละเดือนอย่างชัดเจน จัดเก็บบน <strong>Google Sheets เท่านั้น</strong></p>
+        </div>
+        <div class="device-sync-pill" id="deviceSyncStatusPill" style="cursor: pointer;" title="คลิกเพื่อดูการเชื่อมต่อ Google Sheets">
+          <span class="device-sync-dot"></span>
+          <span id="deviceSyncStatusText">กำลังตรวจสอบ Google Sheets...</span>
+        </div>
+      </div>
+
+      <div class="logs-card">
+        <!-- Toolbar -->
+        <div class="logs-toolbar">
+          <div class="logs-filters">
+            <select id="logPeriodFilter" class="filter-select">
+              <option value="all">ช่วงเวลา: ทั้งหมด</option>
+              <option value="this_month">เดือนนี้</option>
+              <option value="last_month">เดือนก่อน</option>
+              <option value="this_year">ปีนี้</option>
+            </select>
+
+            <select id="logStationFilter" class="filter-select">
+              <option value="all">ปั๊ม: ทั้งหมด</option>
+              <option value="ptt">PTT</option>
+              <option value="bcp">บางจาก</option>
+              <option value="shell">เชลล์</option>
+              <option value="pt">พีที</option>
+              <option value="caltex">คาลเท็กซ์</option>
+              <option value="susco">ซัสโก้</option>
+            </select>
+
+            <select id="logFuelFilter" class="filter-select">
+              <option value="all">ชนิดน้ำมัน: ทั้งหมด</option>
+              <option value="gasohol_95">แก๊สโซฮอล์ 95</option>
+              <option value="gasohol_91">แก๊สโซฮอล์ 91</option>
+              <option value="gasohol_e20">แก๊สโซฮอล์ E20</option>
+              <option value="gasohol_e85">แก๊สโซฮอล์ E85</option>
+              <option value="benzine">เบนซิน 95</option>
+              <option value="diesel_b7">ดีเซล B7</option>
+              <option value="diesel_b20">ดีเซล B20</option>
+              <option value="premium_diesel">ซุปเปอร์ดีเซล (พรีเมียม B7)</option>
+              <option value="diesel">ดีเซลธรรมดา</option>
+              <option value="premium_gasohol_95">พรีเมียม แก๊สโซฮอล์ 95</option>
+              <option value="ngv">ก๊าซ NGV</option>
+              <option value="lpg">ก๊าซ LPG (ออโต้แก๊ส)</option>
+            </select>
+          </div>
+
+          <div class="logs-action-btns">
+            <button class="btn-secondary btn-sheets-sync" id="btnOpenSheetsModal" title="เชื่อมต่อและจัดเก็บข้อมูลใน Google Sheets">
+              <span>📊</span> Google Sheets
+              <span class="sheets-status-dot" id="sheetsStatusDot"></span>
+            </button>
+            <button class="btn-secondary" id="btnQuickSyncSheets" title="ซิงค์ประวัติทั้งหมดไปยัง Google Sheets ทันที">
+              <span id="quickSyncIcon">⚡</span> ซิงค์ไป Sheets
+            </button>
+            <button class="btn-secondary" id="btnExportCSV" title="ดาวน์โหลดไฟล์ Excel/CSV">
+              <span>📥</span> ส่งออก CSV
+            </button>
+            <button class="btn-secondary" id="btnExportJSON" title="สำรองข้อมูล JSON">
+              <span>💾</span> สำรองข้อมูล
+            </button>
+            <label class="btn-secondary" style="cursor: pointer;" title="กู้คืนข้อมูลสำรอง">
+              <span>📤</span> นำเข้า JSON
+              <input type="file" id="inputImportJSON" accept=".json" style="display: none;">
+            </label>
+            <button class="btn-secondary" id="btnLoadSample" title="โหลดข้อมูลจำลองเพื่อทดลองใช้งาน">
+              <span>🧪</span> ตัวอย่าง
+            </button>
+            <button class="btn-secondary" id="btnClearLogs" title="ล้างประวัติทั้งหมด" style="color: #fb7185;">
+              <span>🗑️</span> ล้าง
+            </button>
+          </div>
+        </div>
+
+        <!-- Monthly Grouped History Container (จำแนกประวัติการเติมออกเป็นในแต่ละเดือน) -->
+        <div class="logs-monthly-groups" id="logsMonthlyGroups">
+          <!-- Dynamically populated month groups with tables (desktop) & cards (mobile) -->
+        </div>
+
+        <!-- Empty State Container -->
+        <div id="logsEmptyState" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">📊</div>
+          <h4>ยังไม่มีบันทึกบน Google Sheets</h4>
+          <p>ระบบจัดเก็บบน Google Sheets เท่านั้น เชื่อมต่อชีตของคุณแล้วบันทึกการเติมเพื่อดูข้อมูลสะสม</p>
+          <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-secondary btn-sheets-sync" id="btnEmptyConnectSheets">
+              <span>📊</span> เชื่อมต่อ Google Sheets
+            </button>
+            <button class="btn-secondary" id="btnEmptyAddSample">
+              <span>🧪</span> เพิ่มข้อมูลตัวอย่างทดสอบ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accumulation Breakdown Section (แยกตามชนิดน้ำมันและตามปั๊ม) -->
+      <div class="breakdown-grid">
+        <!-- Breakdown by Fuel Type -->
+        <div class="breakdown-card">
+          <h3><span>🛢️</span> สรุปสะสมแยกตามชนิดน้ำมัน</h3>
+          <div class="progress-list" id="fuelTypeBreakdownList">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Breakdown by Station -->
+        <div class="breakdown-card">
+          <h3><span>⛽</span> สรุปสะสมแยกตามปั๊มน้ำมัน</h3>
+          <div class="progress-list" id="stationBreakdownList">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit Price Modal Dialog -->
+  <div class="modal-overlay" id="editPriceModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="editPriceModalTitle">ปรับแต่งราคาน้ำมันเฉพาะพื้นที่</h3>
+        <button class="btn-modal-close" id="btnCloseEditPriceModal">&times;</button>
+      </div>
+      <form id="formEditPrice">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label>ปั๊มและชนิดน้ำมัน</label>
+          <input type="text" id="editPriceItemName" class="form-control" disabled style="opacity: 0.8;">
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label for="editPriceValue">ราคาต่อลิตรใหม่ (บาท)</label>
+          <input type="number" id="editPriceValue" class="form-control" step="0.01" min="0.1" required>
+          <small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 4px;">
+            มีประโยชน์เมื่อเติมน้ำมันในต่างจังหวัดที่มีค่าขนส่งเพิ่มเติม
+          </small>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn-secondary" id="btnCancelEditPrice">ยกเลิก</button>
+          <button type="submit" class="btn-primary-save" style="width: auto; padding: 8px 18px; margin-top: 0;">บันทึกราคาใหม่</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Sheets Integration Modal Dialog -->
+  <div class="modal-overlay" id="googleSheetsModal">
+    <div class="modal-box modal-box-large">
+      <div class="modal-header">
+        <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <span>📊</span> จัดเก็บข้อมูลผ่าน Google Sheets
+        </h3>
+        <button class="btn-modal-close" id="btnCloseSheetsModal">&times;</button>
+      </div>
+      
+      <!-- Sheets Status Banner -->
+      <div class="sheets-status-banner" id="sheetsStatusBanner">
+        <div class="sheets-status-left">
+          <span class="status-indicator-circle" id="bannerStatusCircle"></span>
+          <div>
+            <div class="sheets-status-title" id="bannerStatusTitle">สถานะ: ยังไม่ได้เชื่อมต่อ Google Sheets</div>
+            <div class="sheets-status-sub" id="bannerStatusSub">ใส่ Webhook URL ด้านล่างเพื่อเริ่มการซิงค์ข้อมูลอัตโนมัติ</div>
+          </div>
+        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-view-sheet" id="btnOpenGoogleSheetLink" style="display: none;">
+          <span>🔗</span> เปิด Google Sheets
+        </a>
+      </div>
+
+      <!-- Settings Form -->
+      <form id="formSheetsConfig">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="sheetsWebhookUrl">
+            Google Apps Script Web App URL (Webhook) <span style="color: #ef4444;">*</span>
+          </label>
+          <input type="url" id="sheetsWebhookUrl" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" required>
+          <small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 4px;">
+            ลิงก์ Web App ที่ได้จากการกด "ทำให้ใช้งานได้ (Deploy) > การทดลองใช้งานเว็บแอป (Web App)" ใน Google Sheets
+          </small>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="sheetsDocUrl">
+            ลิงก์เปิด Google Sheets ของคุณ (ใส่เพื่อคลิกเปิดดูตารางได้สะดวก)
+          </label>
+          <input type="url" id="sheetsDocUrl" class="form-control" placeholder="https://docs.google.com/spreadsheets/d/.../edit">
+        </div>
+
+        <div style="margin-bottom: 16px; padding: 10px 14px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); font-size: 0.8rem; color: #34d399; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span>🔒 จัดเก็บบน Google Sheets เท่านั้น (ไม่มีการเก็บในเครื่อง/เบราว์เซอร์)</span>
+          <button type="button" id="btnCopyAppShareUrl" style="background: transparent; border: 1px solid #10b981; color: #34d399; padding: 4px 8px; border-radius: var(--radius-sm); font-size: 0.74rem; cursor: pointer;">
+            📋 คัดลอกลิงก์แอปผูกชีตนี้
+          </button>
+        </div>
+
+        <!-- Action Buttons Grid -->
+        <div class="sheets-action-row">
+          <button type="submit" class="btn-sheets-action btn-save-sheets" title="บันทึกการตั้งค่าเชื่อมต่อลงในเบราว์เซอร์อย่างถาวร">
+            <span>💾</span> บันทึกการตั้งค่า
+          </button>
+          <button type="button" class="btn-sheets-action btn-test-sheets" id="btnTestSheetsConnection">
+            <span id="testIcon">🔌</span> ทดสอบการเชื่อมต่อ
+          </button>
+          <button type="button" class="btn-sheets-action btn-sync-all-sheets" id="btnSyncAllToSheets">
+            <span id="syncAllIcon">🚀</span> ส่งขึ้น Sheets
+          </button>
+          <button type="button" class="btn-sheets-action btn-pull-sheets" id="btnPullFromSheets">
+            <span id="pullSheetsIcon">📥</span> ดึงจาก Sheets
+          </button>
+          <button type="button" class="btn-sheets-action btn-clear-sheets" id="btnClearSheetsConfig" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35);" title="ล้างการตั้งค่าเชื่อมต่อที่บันทึกไว้">
+            <span>🗑️</span> ล้างการตั้งค่า
+          </button>
+        </div>
+      </form>
+
+      <!-- Step-by-Step Tutorial & Copy Script -->
+      <div class="sheets-guide-card">
+        <div class="guide-header" id="btnToggleGuide">
+          <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.88rem;">
+            <span>📖</span> วิธีเชื่อมต่อ Google Sheets ใน 3 ขั้นตอนง่ายๆ
+          </div>
+          <span id="guideToggleArrow">▼</span>
+        </div>
+        <div class="guide-content" id="guideContent">
+          <ol class="guide-steps-list">
+            <li>เปิด <strong>Google Sheets</strong> แผ่นงานใหม่บน Google Drive ของคุณ</li>
+            <li>ไปที่เมนูด้านบน <strong>ส่วนขยาย (Extensions)</strong> &gt; <strong>Apps Script</strong></li>
+            <li>ลบโค้ดเดิมออกทั้งหมด แล้วคลิกปุ่ม <strong>"คัดลอกโค้ดสำเร็จรูป"</strong> ด้านล่างนี้ไปวาง</li>
+            <li>คลิกปุ่ม <strong>บันทึก (Save 💾)</strong> แล้วกด <strong>ทำให้ใช้งานได้ (Deploy)</strong> &gt; <strong>การทดลองใช้งานเว็บแอป (New deployment: Web App)</strong></li>
+            <li>ในช่อง <em>ใครมีสิทธิ์เข้าถึง (Who has access)</em> เลือก <strong>ทุกคน (Anyone)</strong> แล้วกด <strong>Deploy</strong></li>
+            <li>คัดลอก <strong>Web App URL</strong> นำมาวางในช่อง Webhook ด้านบน แล้วกด <strong>บันทึกการตั้งค่า</strong></li>
+          </ol>
+          <button type="button" class="btn-copy-script" id="btnCopyAppsScriptCode">
+            <span>📋</span> คัดลอกโค้ด Google Apps Script สำเร็จรูป (คลิกเดียว)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Success & Mobile Screen Link Modal Dialog -->
+  <div class="modal-overlay" id="saveSuccessMobileModal">
+    <div class="modal-box" style="max-width: 440px; text-align: center;">
+      <div class="save-success-icon-wrap">
+        <svg class="gas-station-logo-svg" style="width: 38px; height: 38px;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="56" width="48" height="5" rx="2.5" fill="#334155"/>
+          <rect x="14" y="14" width="36" height="40" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+          <path d="M12 16C12 12 15 9 19 9H45C49 9 52 12 52 16V17H12V16Z" fill="#10b981"/>
+          <rect x="20" y="20" width="24" height="13" rx="3" fill="#090d16"/>
+          <rect x="23" y="23" width="18" height="2.5" rx="1" fill="#34d399"/>
+          <rect x="23" y="27" width="13" height="2.5" rx="1" fill="#38bdf8"/>
+          <path d="M32 39C32 39 34.5 42 34.5 43.5C34.5 44.88 33.38 46 32 46C30.62 46 29.5 44.88 29.5 43.5C29.5 42 32 39 32 39Z" fill="#f59e0b"/>
+          <path d="M50 25C53.5 25 56.5 28 56.5 32V45C56.5 48.5 53.5 51 50.5 51C47.5 51 46 48.5 46 46V44" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M50 25V20L53 17H55.5L52.5 21V25H50Z" fill="#f59e0b"/>
+        </svg>
+      </div>
+
+      <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">
+        บันทึกตรงสู่ Google Sheets สำเร็จ! 📊
+      </h3>
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 12px;">
+        ข้อมูลการเติมน้ำมันถูกส่งและบันทึกตรงลง Google Sheets เรียบร้อยแล้ว
+      </p>
+
+      <div class="save-success-card-summary" id="saveSuccessSummaryBox">
+        <div class="summary-row">
+          <span class="summary-label">ปั๊มน้ำมัน:</span>
+          <span class="summary-val" id="summaryStationName">PTT Station</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">ชนิดน้ำมัน:</span>
+          <span class="summary-val" id="summaryFuelName">แก๊สโซฮอล์ 95</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">ราคาต่อน้ำมัน:</span>
+          <span class="summary-val" id="summaryUnitPriceVal" style="font-family: var(--font-mono); font-weight: 700;">฿38.14/ลิตร</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">วันที่เติม:</span>
+          <span class="summary-val" id="summaryDateVal" style="font-size: 0.82rem;">-</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">ปริมาณน้ำมัน:</span>
+          <span class="summary-val" id="summaryLitersVal" style="color: var(--kpi-liters);">0.000 L</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">ยอดเงินที่จ่าย:</span>
+          <span class="summary-val" id="summaryAmountVal" style="color: var(--kpi-money);">฿0.00</span>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button type="button" class="btn-modal-mobile-action" id="btnModalGoToLogsView" title="ดูประวัติการเติม">
+          <span>📋</span> ไปยังประวัติการเติมน้ำมัน
+        </button>
+        <button type="button" class="btn-secondary" id="btnModalCopyMobileLink" style="padding: 10px 14px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <span>🔗</span> คัดลอกลิงก์แอปแชร์
+        </button>
+        <button type="button" class="btn-outline" id="btnModalCloseSuccess" style="padding: 8px 12px; font-size: 0.8rem;">
+          ปิดหน้าต่างนี้
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Script Modules -->
+  <script src="fuel-data.js"></script>
+  <script src="storage.js"></script>
+  <script src="google-sheets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
